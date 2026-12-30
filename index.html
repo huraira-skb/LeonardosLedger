@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#113f36">
+<title>Leonardo’s Ledger | Fibonacci and market research</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#f8f7f2;--ink:#153c33;--muted:#586b63;--rule:#d9dfd6;--green:#007657;--orange:#b74b26;--light:#e5efe5;--cream:#fffefa;--gold:#f8ce76;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}button,input,select,output{font:inherit;color:inherit}button,select{cursor:pointer}button,a,select,input{touch-action:manipulation}button,a{transition:background-color .15s}
+button{border:none;background:none;border-radius:9px}button:hover{background:#e1eade}a{color:var(--green)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b7801b;outline-offset:3px}
+.wrap{max-width:1120px;width:91%;margin:auto}header{border-bottom:1px solid var(--rule)}
+header .wrap,.row,.brand,nav,.pill,.toggle,.more{display:flex;align-items:center}header .wrap,.row{justify-content:space-between;gap:16px}
+header .wrap{min-height:83px}.brand{font:700 26px/1 var(--serif);letter-spacing:-1.1px;gap:9px;white-space:nowrap}.brand svg{width:42px;height:42px}
+nav{gap:6px}nav button{font-weight:600;padding:10px 15px;color:var(--muted);font-size:15px}nav [aria-pressed=true],.btn{background:var(--ink);color:white}
+.btn{padding:12px 19px;font-size:15px;font-weight:600}.btn:hover{background:var(--green)}
+main{padding-top:33px}h1{font:normal clamp(35px,4.65vw,58px)/1.13 var(--serif);letter-spacing:-.045em}
+h1 em{color:var(--green)}.kicker,.small,.tag{font:600 12px/1.45 var(--mono);letter-spacing:1.35px;text-transform:uppercase;color:var(--green)}
+.kicker{margin-bottom:10px;display:flex;gap:9px;align-items:center}.kicker:before{content:'';width:24px;height:2px;background:var(--green)}
+.dek{font-size:18px;color:var(--muted);margin:10px 0 25px}.pair{display:grid;grid-template-columns:40% 1fr;gap:18px}
+.card{background:var(--cream);border:1px solid var(--rule);border-radius:19px;padding:26px}
+.flower{background:radial-gradient(circle at 48% 41%,#215647,#0a312a 80%);color:white;border:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden}
+.flower svg{width:min(100%,338px);display:block;margin:5px auto}.flower .tag{color:var(--gold)}.flower h2{color:#ffedbe}.flower p{color:#e0e9db;max-width:346px;font-size:15px}
+h2{font:normal 29px/1.2 var(--serif);letter-spacing:-.8px}h3{font-size:17px;line-height:1.3}.muted,small{color:var(--muted)}.spread{display:grid;gap:17px}
+.tape{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:10px}.tape span{font:600 16px/1 var(--mono);padding:9px 7px;border-radius:5px;background:#f1f1eb}.tape .hl{background:#ffebbb;color:#78531c}
+.chooser{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.chooser button{color:var(--muted);border:1px solid var(--rule);padding:12px;line-height:1.3;font-family:var(--mono);font-size:16px}
+.chooser button[aria-pressed=true]{border:1.5px solid var(--green);color:var(--green);background:var(--light);font-weight:bold}
+.sep{border-top:1px solid var(--rule);padding-top:17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:10px}
+.fields label{font-size:13px;color:var(--muted);font-weight:600}
+input[type=number],select{background:var(--cream);border:1px solid #becbc0;padding:9px 11px;border-radius:8px;width:100%}
+input[type=number]{font:500 18px var(--mono);color:var(--ink);margin-top:5px}.quiet{color:var(--green);font-weight:600;font-size:14px;text-decoration:underline;padding:4px 7px}
+.calc{background:var(--light);border-radius:12px;padding:15px 18px}.calc strong{font:normal 37px/1.1 var(--serif);letter-spacing:-1px}.calc .line{font:15px/1.55 var(--mono);margin-top:7px}
+.next{padding:19px 2px;gap:15px;font-size:15px}.next p{max-width:75%}.next .btn{flex-shrink:0}
+footer{color:var(--muted);border-top:1px solid var(--rule);padding:14px 0 21px;font-size:13px}footer span:last-child{font-family:var(--mono);font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stock{padding:17px 22px}.stock h2{font-size:26px}.stock strong{font-size:31px;letter-spacing:-1.1px;line-height:1.3}
+.pos{color:var(--green)}.neg{color:var(--orange)}.stock p{font-size:15px;color:var(--muted);margin-top:6px}
+.badge{border-radius:5px;padding:4px 7px;background:#eeeee7;font:12px var(--mono);letter-spacing:.6px;margin-left:5px;vertical-align:middle}
+.chart{margin-top:16px;padding:21px 23px 12px}.chart svg,.plot svg{display:block;width:100%}
+.chart .row{margin-bottom:9px}.note{background:var(--ink);color:white;border-radius:15px;padding:18px 23px;font-size:16px}
+.note strong{color:var(--gold)}.bottom{margin:16px 0 22px}.note p{max-width:75%}.note .btn{background:#fff7dd;color:var(--ink);flex-shrink:0}
+.note .btn:hover{background:var(--gold)}.pill{gap:7px;color:var(--muted);font-size:13px}.pill:before{content:'';border-radius:8px;width:7px;height:7px;background:var(--green)}
+.toggle{gap:4px;background:#efefe9;border-radius:9px;padding:3px}.toggle button{padding:5px 11px;color:var(--muted);font-size:14px}
+.toggle [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #12372a1c;font-weight:bold}
+.choice{margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}.quiz{display:flex;flex-direction:column;gap:20px}
+.quiz label{display:block;font-size:15px;font-weight:600}.quiz label strong{float:right;color:var(--green);font-size:18px}
+input[type=range]{width:100%;accent-color:var(--green)}.mini{color:var(--muted);font-size:14px}select{max-width:340px}
+[hidden]{display:none!important}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;padding:11px 6px;border-bottom:1px solid var(--rule)}
+th{color:var(--muted);font-size:13px}tr:last-child td{border-bottom:0}td:first-child,th:first-child{text-align:left}td:not(:first-child){font-family:var(--mono)}
+.winner{background:#eaf4eb}.section{margin:18px 0}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.metric strong{display:block;font:normal 38px var(--serif);letter-spacing:-1.8px;color:var(--green);margin:7px 0}.metric p{font-size:15px;color:var(--muted)}
+details{border-top:1px solid var(--rule);padding-top:15px;margin:0 0 18px}summary{font-weight:600;cursor:pointer}details p{margin-top:10px}.two{flex-wrap:wrap}
+.plot{margin:10px 0}.plot:empty{display:none}.reveal{padding:16px;border-radius:10px;background:var(--light)}
+@media(max-width:880px){.wrap{width:93%}nav button{font-size:14px;padding:9px 10px}.brand{font-size:23px}.pair{grid-template-columns:37% 1fr}.card{padding:19px}.chooser button{font-size:14px;padding:10px 6px}.tape{gap:3px}.tape span{font-size:14px}.chart{padding:15px}.stock p{font-size:14px}.choice{gap:12px}}
+@media(max-width:730px){header .wrap{flex-direction:column;gap:12px;padding:15px 0 12px}.brand{font-size:25px}.brand svg{width:34px;height:34px}nav{gap:1px;justify-content:space-between;width:100%;max-width:440px}nav button{font-size:13px;padding:9px 7px}
+main{padding-top:23px}.pair,.choice{grid-template-columns:1fr}.flower svg{width:235px}.flower p{font-size:14px}h1{font-size:38px}.dek{font-size:16px;margin:10px 0 18px}
+.metrics,.stats{grid-template-columns:1fr}.stats{gap:9px}.stock{padding:13px 16px}.stock strong{font-size:26px}.stock h2{font-size:22px}.stock p{font-size:14px}
+.next,.note,.chart .row,footer.row{align-items:flex-start;flex-direction:column;gap:10px}.note p,.next p{max-width:100%}
+.chart{padding:15px 10px}.calc strong{font-size:31px}.calc .line{font-size:13px}.fields{gap:7px}.tape span{padding:8px 5px}.metric{padding:14px}.metric strong{font-size:30px}
+select{max-width:100%}td,th{font-size:13px;line-height:1.35;padding:10px 4px}.row.two{gap:9px}.kicker{font-size:11px}.wrap{max-width:520px}.tag{font-size:11px}
+}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><svg id="mark" viewBox="-24 -24 48 48" aria-hidden="true"></svg>Leonardo’s Ledger</div>
+<nav aria-label="Research views"><button data-page="nature">The pattern</button><button data-page="case">Case study</button><button data-page="replay">Replay</button><button data-page="evidence">Evidence</button></nav>
+</div></header>
+<main class="wrap">
+<section id="nature">
+<div class="kicker">The Fibonacci sequence</div>
+<h1>From sunflower seeds to <em>stock prices</em></h1>
+<p class="dek">Can the same ratios we see in nature tell us where a falling stock might turn?</p>
+<div class="pair"><div class="card flower">
+<span class="tag">A mathematical sunflower</span>
+<svg viewBox="-170 -170 340 340" id="bloom" role="img" aria-label="An idealized sunflower made by rotating successive seeds through the golden angle"></svg>
+<div><h2>137.5° per seed</h2><p>This model uses the golden angle. In real sunflowers, the number of spirals often belongs to the Fibonacci sequence.</p></div>
+</div>
+<div class="card spread">
+<div><h3>1. Add the previous two numbers</h3><div class="tape" id="sequence"></div></div>
+<div><h3>2. Divide by 89 to get two ratios</h3>
+<div class="chooser"><button data-ratio="0.382">34 ÷ 89 ≈ 38.2%</button><button data-ratio="0.618">55 ÷ 89 ≈ 61.8%</button></div></div>
+<div class="sep"><div class="row"><h3>3. Trace a pullback</h3><button class="quiet" id="reset">Reset Tesla</button></div>
+<div class="fields"><label>Low close in USD<input id="low" type="number" min="0.01" step="0.01" value="343.25"></label><label>High close in USD<input id="high" type="number" min="0.01" step="0.01" value="445.27"></label></div></div>
+<div class="calc" aria-live="polite"><div class="row"><span class="small" id="levelTitle"></span><strong id="level"></strong></div><div class="line" id="formula"></div></div>
+<p class="mini" id="context"></p></div></div>
+<div class="row next"><p><b>The question for finance</b> &nbsp; Do prices recover more often at these percentages than at other levels?</p><button data-page="case" class="btn">Compare two stocks &nbsp; →</button></div>
+</section>
+<section id="case" hidden>
+<div class="kicker">Tesla and Microsoft &nbsp; / &nbsp; June 10 to 17, 2026</div>
+<h1>Same Fibonacci ratio. <em>Opposite moves.</em></h1>
+<p class="dek">Both stocks closed within 0.25% of their own 61.8% retracement. Here is what happened next.</p>
+<div id="stocks" class="stats"></div>
+<div class="card chart"><div class="row"><h3 id="plotTitle">Change from the June 10 close</h3><div class="toggle"><button data-kind="pct">Return %</button><button data-kind="usd">Price in USD</button></div></div>
+<div id="comparison"></div></div>
+<div class="row note bottom"><p id="finding"></p><button class="btn" data-page="replay">Try a replay &nbsp; →</button></div>
+</section>
+<section id="replay" hidden>
+<div class="kicker">Practice &nbsp; / &nbsp; Nine historical cases</div>
+<h1>Make your call <em>before the reveal.</em></h1>
+<p class="dek">Pick a date, estimate the two probabilities and see how your forecast compares with the models.</p>
+<div class="card"><div class="row two"><label for="pick"><b>Stock and observation date</b></label><select id="pick"></select></div>
+<div class="sep section" id="setup"></div><div class="choice">
+<div class="quiz"><label>Higher on day five <strong id="upPct"></strong><input id="up" type="range" min="0" max="100" value="50"></label>
+<label>Any close down 3% or more <strong id="downPct"></strong><input id="down" type="range" min="0" max="100" value="25"></label>
+<p class="mini">Both can happen. A stock can fall during the week and still finish above its starting close.</p>
+<button id="see" class="btn">Reveal five closes &nbsp; →</button></div>
+<div><h3 id="tabTitle">Model estimates</h3><div id="table"></div><p id="lesson" class="mini"></p></div></div>
+<div id="outcome" hidden><div class="reveal" id="outcomeText"></div><div class="plot" id="single"></div><div class="row two"><button class="quiet" id="save">Download my result</button><button class="btn" id="next">Next case &nbsp; →</button></div></div>
+</div><div class="next row"><p>Each case uses only outcomes completed before its observation date to train the models.</p><button data-page="evidence" class="quiet">See the full test</button></div>
+</section>
+<section id="evidence" hidden>
+<div class="kicker">Eight US listings &nbsp; / &nbsp; January 2022 to December 2026</div>
+<h1>Did Fibonacci <em>help?</em></h1>
+<p class="dek">Count the recoveries first. Then test whether the ratios improve predictions on later dates.</p>
+<div class="row two section"><h3>1. A higher close five sessions after a pullback</h3><div class="toggle" aria-label="Distance from each level"><button data-band="0.0025">±0.25%</button><button data-band="0.005">±0.50%</button><button data-band="0.01">±1%</button></div></div>
+<div id="metrics" class="metrics"></div><p id="overlap" class="section muted"></p>
+<div class="card spread section"><h3>2. Forecast errors across 1,184 observations per outcome</h3>
+<p class="muted">For every fifth trading session in the test, we compared probabilities with actual outcomes. A smaller mean squared error is better.</p><div id="scores"></div>
+<p class="mini">Adding Fibonacci to the trend model increased the error for both questions. Each stock’s past frequency gave the lowest errors in this sample.</p></div>
+<details><summary>Study design and sources</summary><p>We studied Apple, Microsoft, NVIDIA, Tesla, JPMorgan Chase, ExxonMobil, Toyota and TSMC using their US listings. The sample spans January 3, 2022 through December 29, 2026.</p><p>For each rolling window of 60 closes, the low must come before the high and the gain must be at least 5%. Only count the first close inside the chosen band from above. Allow five sessions before another observation for the same stock and rule.</p><p>The separate forecasting test uses all eligible dates at five session intervals within each year from 2024 through 2026. Each January, fit each stock’s models on earlier completed outcomes. The nine replays are separate historical exercises.</p>
+<p><a href="https://stockanalysis.com/stocks/tsla/history/">Stock Analysis</a> · <a href="https://doi.org/10.1098/rsos.160091">Sunflower study</a> · <a href="https://doi.org/10.1016/j.eswa.2021.115893">Research on Fibonacci retracements</a></p></details>
+</section>
+<noscript>Enable JavaScript for the interactive views or run python ledger.py in the repository.</noscript>
+</main>
+<footer class="wrap row"><span>Historical research only. These results do not establish a trading advantage.</span><span>LEONARDO’S LEDGER &nbsp; / &nbsp; 01</span></footer>
+<script type="application/json" id="research">{"names":{"AAPL":"Apple","MSFT":"Microsoft","NVDA":"NVIDIA","TSLA":"Tesla","JPM":"JPMorgan Chase","XOM":"ExxonMobil","TM":"Toyota","TSM":"TSMC"},"cases":[{"low_date":"2026-08-12","low":302.25,"high_date":"2026-10-29","high":348.91,"fraction":0.382,"level":331.08588,"observed":"2026-11-03","close":331.9,"check":"2026-11-10","later_close":348.51,"change_pct":5.00452,"two_higher":true,"drop_3pct":false,"ticker":"AAPL","predictions":{"higher":{"History":0.5517841601392516,"Trend":0.5685683220083082,"Fibonacci":0.5813683779316996,"Round":0.5610445674880893},"drop":{"History":0.23933855526544823,"Trend":0.1968720378706587,"Fibonacci":0.1675738281656367,"Round":0.18930207370504185}},"path_pct":[0.0,5.30582,3.6969,3.15456,5.66134,5.00452]},{"low_date":"2026-09-10","low":326.57,"high_date":"2026-11-27","high":358.54,"fraction":0.382,"level":346.32746,"observed":"2026-12-03","close":346.85,"check":"2026-12-10","later_close":341.43,"change_pct":-1.56264,"two_higher":false,"drop_3pct":false,"ticker":"AAPL","predictions":{"higher":{"History":0.552991452991453,"Trend":0.5663218814297636,"Fibonacci":0.5842729330848804,"Round":0.5578905367545333},"drop":{"History":0.23931623931623933,"Trend":0.2066777361215287,"Fibonacci":0.17181952754900234,"Round":0.19710809696244308}},"path_pct":[0.0,-0.28254,0.75249,2.07583,1.56264,-1.56264]},{"low_date":"2026-09-29","low":329.4,"high_date":"2026-11-27","high":358.54,"fraction":0.618,"level":340.53148,"observed":"2026-12-10","close":341.43,"check":"2026-12-17","later_close":328.73,"change_pct":-3.71965,"two_higher":false,"drop_3pct":true,"ticker":"AAPL","predictions":{"higher":{"History":0.5523404255319149,"Trend":0.5517834904501447,"Fibonacci":0.56392557935606,"Round":0.5335630748122734},"drop":{"History":0.23914893617021277,"Trend":0.2238410832672658,"Fibonacci":0.2001804946512847,"Round":0.2484299395769784}},"path_pct":[0.0,-0.81422,-2.56568,-4.02718,-4.35228,-3.71965]},{"low_date":"2026-03-27","low":356.77,"high_date":"2026-04-22","high":432.92,"fraction":0.382,"level":403.8307,"observed":"2026-05-13","close":405.21,"check":"2026-05-20","later_close":421.06,"change_pct":3.91155,"two_higher":true,"drop_3pct":false,"ticker":"MSFT","predictions":{"higher":{"History":0.5587949465500486,"Trend":0.5853233309364473,"Fibonacci":0.5797736747716493,"Round":0.5779566218469768},"drop":{"History":0.2536443148688047,"Trend":0.23450807884038033,"Fibonacci":0.27151802457683977,"Round":0.2491350332014237}},"path_pct":[0.0,1.04144,4.12379,4.52358,3.01325,3.91155]},{"low_date":"2026-03-27","low":356.77,"high_date":"2026-06-01","high":460.52,"fraction":0.618,"level":396.4025,"observed":"2026-06-10","close":397.36,"check":"2026-06-17","later_close":378.91,"change_pct":-4.64314,"two_higher":false,"drop_3pct":true,"ticker":"MSFT","predictions":{"higher":{"History":0.5591603053435115,"Trend":0.5470487327131969,"Fibonacci":0.4176899130641864,"Round":0.43179760800375433},"drop":{"History":0.25286259541984735,"Trend":0.3211364134799072,"Fibonacci":0.33376240574493365,"Round":0.38403962786148615}},"path_pct":[0.0,-1.76666,-1.666,0.60399,-0.88836,-4.64314]},{"low_date":"2026-03-30","low":165.17,"high_date":"2026-04-27","high":216.61,"fraction":0.382,"level":196.95992,"observed":"2026-05-05","close":196.5,"check":"2026-05-12","later_close":220.78,"change_pct":12.35623,"two_higher":true,"drop_3pct":false,"ticker":"NVDA","predictions":{"higher":{"History":0.5845552297165201,"Trend":0.6526804654685167,"Fibonacci":0.5596488341012512,"Round":0.462585930735626},"drop":{"History":0.4232649071358749,"Trend":0.3471072720450431,"Fibonacci":0.4492951778049801,"Round":0.566081056221368}},"path_pct":[0.0,5.7659,7.63359,9.51654,11.6743,12.35623]},{"low_date":"2026-07-29","low":190.01,"high_date":"2026-10-06","high":239.24,"fraction":0.382,"level":220.43414,"observed":"2026-10-14","close":221.3,"check":"2026-10-21","later_close":221.97,"change_pct":0.30276,"two_higher":false,"drop_3pct":true,"ticker":"NVDA","predictions":{"higher":{"History":0.5832599118942732,"Trend":0.6365935560143344,"Fibonacci":0.5703925538742431,"Round":0.5970569989388619},"drop":{"History":0.4220264317180617,"Trend":0.3324966348299086,"Fibonacci":0.41336326506873716,"Round":0.38325135117678344}},"path_pct":[0.0,-1.83913,-3.23995,-1.90239,-2.18256,0.30276]},{"low_date":"2026-07-30","low":195.04,"high_date":"2026-10-06","high":239.24,"fraction":0.618,"level":211.9244,"observed":"2026-10-22","close":212.21,"check":"2026-10-29","later_close":213.66,"change_pct":0.68329,"two_higher":false,"drop_3pct":false,"ticker":"NVDA","predictions":{"higher":{"History":0.5810692375109553,"Trend":0.6497020267737175,"Fibonacci":0.35741239205537,"Round":0.451357925096024},"drop":{"History":0.42506573181419804,"Trend":0.3350114391615687,"Fibonacci":0.4971355402907305,"Round":0.5166140796777092}},"path_pct":[0.0,-0.58904,1.78597,2.70016,1.4938,0.68329]},{"low_date":"2026-04-08","low":343.25,"high_date":"2026-05-13","high":445.27,"fraction":0.618,"level":382.22164,"observed":"2026-06-10","close":381.59,"check":"2026-06-17","later_close":396.38,"change_pct":3.87589,"two_higher":true,"drop_3pct":false,"ticker":"TSLA","predictions":{"higher":{"History":0.4723282442748092,"Trend":0.4360849957617282,"Fibonacci":0.5798874011992876,"Round":0.4746010148080955},"drop":{"History":0.5133587786259542,"Trend":0.5512653508486365,"Fibonacci":0.43740895010903696,"Round":0.5116395127464232}},"path_pct":[0.0,4.6018,6.5096,7.74653,6.04576,3.87589]}],"events":{"0.0025":{"same_dates":22,"Fibonacci":{"n":58,"higher":30,"drops":10,"two_higher":17,"mean_change":0.6780358620689655,"median_change":0.117225},"Round":{"n":57,"higher":21,"drops":21,"two_higher":20,"mean_change":-0.46568105263157894,"median_change":-1.3228}},"0.005":{"same_dates":56,"Fibonacci":{"n":93,"higher":45,"drops":22,"two_higher":30,"mean_change":0.6010448387096774,"median_change":-0.03637},"Round":{"n":89,"higher":39,"drops":24,"two_higher":27,"mean_change":0.06924280898876407,"median_change":-0.50875}},"0.01":{"same_dates":86,"Fibonacci":{"n":127,"higher":68,"drops":28,"two_higher":42,"mean_change":1.066038188976378,"median_change":0.30276},"Round":{"n":122,"higher":61,"drops":34,"two_higher":46,"mean_change":0.6494288524590164,"median_change":0.010619999999999997}}},"scores":{"higher":{"n":1184,"positive":653,"History":{"brier":0.24790177963785376,"correct":641,"alerts":838,"hits":474},"Trend":{"brier":0.25364112518086546,"correct":630,"alerts":849,"hits":474},"Fibonacci":{"brier":0.2564454251056573,"correct":631,"alerts":806,"hits":453},"Round":{"brier":0.25700420915820354,"correct":626,"alerts":819,"hits":457}},"drop":{"n":1184,"positive":346,"History":{"brier":0.2004015856148568,"correct":404,"alerts":1086,"hits":326},"Trend":{"brier":0.20219495635218734,"correct":524,"alerts":896,"hits":291},"Fibonacci":{"brier":0.2031924391785841,"correct":538,"alerts":878,"hits":289},"Round":{"brier":0.2032844329132615,"correct":531,"alerts":883,"hits":288}}},"pairs":41,"matched":28}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const all=q=>Array.from(document.querySelectorAll(q));
+const data=JSON.parse($('research').textContent);
+const names=data.names;
+const cases=data.cases.slice().sort((a,b)=>a.observed.localeCompare(b.observed));
+const pair=['TSLA','MSFT'].map(t=>cases.find(e=>e.ticker===t && e.observed==='2026-06-10'));
+const money=v=>'$'+v.toFixed(2);
+const pct=v=>(v>0?'+':'')+v.toFixed(2)+'%';
+const rate=x=>(100*x).toFixed(1)+'%';
+const dateLabel=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const models={History:'Past frequency',Trend:'Trend',Fibonacci:'Trend + Fibonacci',Round:'Trend + 40% and 60%'};
+const setButtons=(key,v)=>all('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===String(v)));
+function flower(target,n,radius,size){
+ let marks='';
+ for(let i=0;i<n;i++){
+  const a=i*Math.PI*(3-Math.sqrt(5)),d=radius*Math.sqrt((i+.4)/n);
+  const color=target==='mark'?'#166448':i<n*.13?'#fff1bd':i<n*.58?'#ffd174':i<n*.83?'#e1ac49':'#eeb957';
+  marks+='<ellipse fill="'+color+'" rx="'+size+'" ry="'+size*.76+'" transform="translate('+d*Math.cos(a)+' '+d*Math.sin(a)+') rotate('+a*180/Math.PI+')"/>';
+ }
+ $(target).innerHTML=marks;
+}
+flower('mark',55,21,2.35);
+flower('bloom',987,160,4);
+const seq=[1,1];
+while(seq.length<11)seq.push(seq.at(-1)+seq.at(-2));
+$('sequence').innerHTML=seq.map(n=>'<span class="'+(n>=34?'hl':'')+'">'+n+'</span>').join('');
+let ratio=.618,mode='pct';
+function recalc(){
+ setButtons('ratio',ratio);
+ const l=$('low').valueAsNumber,h=$('high').valueAsNumber;
+ if(!(h>l && l>0 && h<=1e9)){
+  $('level').textContent='';$('levelTitle').textContent='Check the two prices';
+  $('formula').textContent='Use positive prices with a higher high, up to 1 billion.';$('context').textContent='';return;
+ }
+ const level=h-ratio*(h-l);
+ $('levelTitle').textContent=rate(ratio)+' level';
+ $('level').textContent=money(level);
+ $('level').style.fontSize=level>=100000?'23px':'';
+ $('formula').textContent=money(h)+' − '+ratio.toFixed(3)+' × '+money(h-l);
+ const sample=l===pair[0].low && h===pair[0].high;
+ $('context').textContent=sample?'Tesla closed at '+money(pair[0].close)+' on June 10, 2026. That was '+money(level-pair[0].close)+' below this level.':'This is a custom range. The level marks how much of the rise the price would give back.';
+}
+all('[data-ratio]').forEach(b=>b.onclick=()=>{ratio=+b.dataset.ratio;recalc()});
+$('low').oninput=$('high').oninput=recalc;
+$('reset').onclick=()=>{$('low').value=pair[0].low;$('high').value=pair[0].high;ratio=.618;recalc()};
+recalc();
+function plot(target,records,usd=false){
+ const mobile=window.innerWidth<700,W=mobile?408:990,H=mobile?268:262;
+ const X=mobile?42:62,R=mobile?75:127,T=19,B=H-34;
+ const values=records.map(r=>r.path_pct.map(v=>usd?r.close*(1+v/100):v));
+ const floor=Math.min(...values.flat()),ceil=Math.max(...values.flat());
+ const raw=(ceil-floor)/4 || 1;
+ const tick=[.25,.5,1,2,3,4,5,10,15,20,25,50].find(v=>v>=raw)||Math.ceil(raw);
+ const low=Math.floor(floor/tick)*tick,high=Math.ceil(ceil/tick)*tick;
+ const x=i=>X+(W-R-X)*i/5,y=v=>T+(high-v)/(high-low||1)*(B-T);
+ const text=(a,b,label,anchor='middle',color='#536b63',bold=false)=>'<text x="'+a+'" y="'+b+'" font-size="'+(mobile?12:14)+'" font-family="Arial,sans-serif" font-weight="'+(bold?700:400)+'" text-anchor="'+anchor+'" fill="'+color+'">'+label+'</text>';
+ let nodes='';
+ for(let v=low;v<=high+.0001;v+=tick){
+  nodes+='<line x1="'+X+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===0?'#8a9e93':'#e6e9e1')+'" stroke-width="'+(v===0?1.5:1)+'"/>';
+  nodes+=text(X-8,y(v)+4,usd?'$'+v:v+'%','end');
+ }
+ const comparison=records.length===2;
+ const dates=comparison?['Jun 10','Jun 11','Jun 12','Jun 15','Jun 16','Jun 17']:['Start','Day 1','Day 2','Day 3','Day 4','Day 5'];
+ dates.forEach((d,i)=>nodes+=text(x(i),H-9,d));
+ values.forEach((vs,j)=>{
+  const color=j?'#b74b26':'#007657',r=records[j];
+  nodes+='<polyline points="'+vs.map((v,i)=>x(i)+','+y(v)).join(' ')+'" stroke="'+color+'" stroke-width="'+(mobile?2.8:3.8)+'" stroke-linejoin="round" fill="none" '+(j?'stroke-dasharray="8 5"':'')+'/>';
+  vs.forEach((v,i)=>nodes+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(mobile?3.5:5)+'" fill="'+color+'" stroke="#fffefa" stroke-width="1.6"><title>'+r.ticker+' · '+dates[i]+' · '+(usd?money(v):pct(v))+'</title></circle>');
+  const label=usd?money(r.later_close):pct(r.change_pct);
+  nodes+=text(x(5)+11,y(vs[5])-5,r.ticker,'start',color,true)+text(x(5)+11,y(vs[5])+13,label,'start',color,true);
+ });
+ $(target).innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+records.map((r,i)=>r.ticker+' '+values[i].map(v=>usd?money(v):pct(v)).join(', ')).join('. ')+'">'+nodes+'</svg>';
+}
+function showCase(){
+ setButtons('kind',mode);
+ $('plotTitle').textContent=mode==='pct'?'Change from the June 10 close':'Closing price in US dollars';
+ $('stocks').innerHTML=pair.map((r,i)=>'<article class="card stock"><div class="row"><h2>'+names[r.ticker]+' <span class="badge">'+r.ticker+'</span></h2><strong class="'+(i?'neg':'pos')+'">'+pct(r.change_pct)+'</strong></div><p>Level '+money(r.level)+' &nbsp; · &nbsp; '+money(r.close)+' → '+money(r.later_close)+'</p><p>Model chance of a higher close &nbsp;<b>'+rate(r.predictions.higher.Fibonacci)+'</b></p></article>').join('');
+ plot('comparison',pair,mode==='usd');
+ const f=data.events['0.005'].Fibonacci;
+ $('finding').innerHTML='<strong>'+f.higher+' of '+f.n+' pullbacks</strong> ended higher across eight stocks. In a separate test, adding Fibonacci slightly increased forecast errors. These are historical replays.';
+}
+all('[data-kind]').forEach(b=>b.onclick=()=>{mode=b.dataset.kind;showCase()});
+function numbers(headers,rows){
+ return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((s,i)=>i?'<td>'+s+'</td>':'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function evidence(band){
+ setButtons('band',band);
+ const e=data.events[band];
+ const metric=(s,a,b)=>'<div class="card metric"><h3>'+s+'</h3><strong>'+a+'</strong><p>'+b+'</p></div>';
+ const stats=(s,x)=>metric(s,rate(x.higher/x.n),x.higher+' of '+x.n+' closed higher.');
+ $('metrics').innerHTML=stats('38.2% and 61.8%',e.Fibonacci)+stats('40% and 60%',e.Round)+metric('Alternative pairs',data.matched+' of '+data.pairs,'matched or beat Fibonacci at ±0.50%.');
+ $('overlap').textContent='The two rules share '+e.same_dates+' stock dates at this width. The comparison with 41 alternative pairs always uses the original 0.50% band.';
+ $('scores').innerHTML=numbers(['Method','Higher on day 5','Any 3% drop'],Object.entries(models).map(([k,s])=>[s,...['higher','drop'].map(t=>data.scores[t][k].brier.toFixed(4))]));
+}
+all('[data-band]').forEach(b=>b.onclick=()=>evidence(b.dataset.band));
+evidence('0.005');
+$('pick').innerHTML=cases.map((r,i)=>'<option value="'+i+'">'+names[r.ticker]+' · '+dateLabel(r.observed)+'</option>').join('');
+$('pick').value=cases.findIndex(r=>r.ticker==='TSLA');
+let current,revealed=false,result;
+function sliders(){
+ for(const k of ['up','down'])$(k+'Pct').textContent=$(k).value+'%';
+}
+function estimates(){
+ const rows=Object.entries(models).map(([k,v])=>[v,current.predictions.higher[k],current.predictions.drop[k]]);
+ if(revealed)rows.unshift(['Your call',$('up').value/100,$('down').value/100]);
+ const actual=[+(current.later_close>current.close),+current.drop_3pct];
+ const formatted=rows.map(([k,...a])=>[k,...a.map((v,j)=>revealed?((v-actual[j])**2).toFixed(4):rate(v))]);
+ $('table').innerHTML=numbers(['Method','Higher','3% drop'],formatted);
+ $('tabTitle').textContent=revealed?'Squared errors for this case':'Model estimates';
+ $('lesson').textContent=revealed?'Smaller errors are better. Compare many cases before drawing conclusions.':'Estimated from earlier observations. The two probabilities are separate.';
+}
+function resetQuiz(){
+ current=cases[+$('pick').value];revealed=false;
+ $('outcome').hidden=true;$('single').innerHTML='';
+ $('setup').textContent='The stock closed at '+money(current.close)+', near its '+rate(current.fraction)+' level of '+money(current.level)+'. The prior rise ran from '+money(current.low)+' to '+money(current.high)+'.';
+ $('up').value=50;$('down').value=25;$('up').disabled=$('down').disabled=false;
+ $('see').textContent='Reveal five closes →';sliders();estimates();
+}
+$('pick').onchange=resetQuiz;$('up').oninput=$('down').oninput=sliders;
+$('see').onclick=()=>{
+ if(revealed)return resetQuiz();
+ revealed=true;$('up').disabled=$('down').disabled=true;$('see').textContent='Start this case again';
+ $('outcome').hidden=false;
+ $('outcomeText').textContent=dateLabel(current.check)+' · '+money(current.later_close)+' ('+pct(current.change_pct)+'). '+(current.drop_3pct?'At least one close was down 3% or more.':'No close was down 3% or more.')+' The five closes were '+current.path_pct.slice(1).map(x=>money(current.close*(1+x/100))).join(', ')+'.';
+ result={ticker:current.ticker,observed:current.observed,estimate:{higher:$('up').value/100,drop:$('down').value/100},outcome:{change_pct:current.change_pct,drop:current.drop_3pct},models:current.predictions};
+ plot('single',[current]);estimates();
+ $('outcome').scrollIntoView({block:'nearest'});
+};
+$('next').onclick=()=>{$('pick').selectedIndex=($('pick').selectedIndex+1)%cases.length;resetQuiz();$('pick').focus()};
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=current.ticker+'_'+current.observed+'_replay.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+resetQuiz();
+function navigate(){
+ const pages=['nature','case','replay','evidence'];
+ const name=pages.includes(location.hash.slice(1))?location.hash.slice(1):'nature';
+ for(const n of pages)$(n).hidden=n!==name;
+ setButtons('page',name);
+ if(name==='case')showCase();
+ if(name==='replay' && revealed)plot('single',[current]);
+ document.querySelector('footer span:last-child').textContent='LEONARDO’S LEDGER  /  0'+(pages.indexOf(name)+1);
+ window.scrollTo(0,0);
+}
+all('[data-page]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.page});
+window.addEventListener('hashchange',navigate);
+window.addEventListener('resize',()=>{if(!$('case').hidden)showCase();if(revealed)plot('single',[current])});
+navigate();
+</script>
+</body></html>
