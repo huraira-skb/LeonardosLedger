@@ -1,0 +1,143 @@
+{
+  "events": {
+    "0.0025": {
+      "same_dates": 22,
+      "Fibonacci": {
+        "n": 58,
+        "higher": 30,
+        "drops": 10,
+        "two_higher": 17,
+        "mean_change": 0.6780358620689655,
+        "median_change": 0.117225
+      },
+      "Round": {
+        "n": 57,
+        "higher": 21,
+        "drops": 21,
+        "two_higher": 20,
+        "mean_change": -0.46568105263157894,
+        "median_change": -1.3228
+      }
+    },
+    "0.005": {
+      "same_dates": 56,
+      "Fibonacci": {
+        "n": 93,
+        "higher": 45,
+        "drops": 22,
+        "two_higher": 30,
+        "mean_change": 0.6010448387096774,
+        "median_change": -0.03637
+      },
+      "Round": {
+        "n": 89,
+        "higher": 39,
+        "drops": 24,
+        "two_higher": 27,
+        "mean_change": 0.06924280898876407,
+        "median_change": -0.50875
+      }
+    },
+    "0.01": {
+      "same_dates": 86,
+      "Fibonacci": {
+        "n": 127,
+        "higher": 68,
+        "drops": 28,
+        "two_higher": 42,
+        "mean_change": 1.066038188976378,
+        "median_change": 0.30276
+      },
+      "Round": {
+        "n": 122,
+        "higher": 61,
+        "drops": 34,
+        "two_higher": 46,
+        "mean_change": 0.6494288524590164,
+        "median_change": 0.010619999999999997
+      }
+    }
+  },
+  "scores": {
+    "higher": {
+      "n": 1184,
+      "positive": 653,
+      "History": {
+        "brier": 0.24790177963785376,
+        "correct": 641,
+        "alerts": 838,
+        "hits": 474
+      },
+      "Trend": {
+        "brier": 0.25364112518086546,
+        "correct": 630,
+        "alerts": 849,
+        "hits": 474
+      },
+      "Fibonacci": {
+        "brier": 0.2564454251056573,
+        "correct": 631,
+        "alerts": 806,
+        "hits": 453
+      },
+      "Round": {
+        "brier": 0.25700420915820354,
+        "correct": 626,
+        "alerts": 819,
+        "hits": 457
+      }
+    },
+    "drop": {
+      "n": 1184,
+      "positive": 346,
+      "History": {
+        "brier": 0.2004015856148568,
+        "correct": 404,
+        "alerts": 1086,
+        "hits": 326
+      },
+      "Trend": {
+        "brier": 0.20219495635218734,
+        "correct": 524,
+        "alerts": 896,
+        "hits": 291
+      },
+      "Fibonacci": {
+        "brier": 0.2031924391785841,
+        "correct": 538,
+        "alerts": 878,
+        "hits": 289
+      },
+      "Round": {
+        "brier": 0.2032844329132615,
+        "correct": 531,
+        "alerts": 883,
+        "hits": 288
+      }
+    }
+  },
+  "checks": {
+    "higher": {
+      "months": 36,
+      "repeats": 10000,
+      "seed": 2709,
+      "mean_delta": 0.002804299924791815,
+      "p025": 0.0004160375009496999,
+      "p975": 0.005198719138743069
+    },
+    "drop": {
+      "months": 36,
+      "repeats": 10000,
+      "seed": 2709,
+      "mean_delta": 0.0009974828263967512,
+      "p025": -0.00023888067928477008,
+      "p975": 0.0022165336734473336
+    }
+  },
+  "grid": {
+    "pairs": 41,
+    "lowest": 0.38666666666666666,
+    "highest": 0.5979381443298969,
+    "mean": 0.5079422602953112
+  }
+}
